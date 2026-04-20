@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta name="description" content="Technological Imperius — Promociones de Lanzamiento. Descuentos en Marketing, Invitaciones y Sistemas."/>
+    <meta name="theme-color" content="#06060b"/>
+    <meta property="og:title" content="Promociones — Technological Imperius"/>
+    <meta property="og:description" content="Aprovecha nuestras ofertas exclusivas por tiempo limitado. Página web GRATIS, 50% en invitaciones y más."/>
+    <meta property="og:image" content="img/logo/logo-principal.jpg"/>
+    <meta property="og:type" content="website"/>
+    <title>Promociones — Technological Imperius</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css"/>
+    <link rel="stylesheet" href="css/animations.css"/>
+    <link rel="stylesheet" href="css/robot.css"/>
+</head>
+<body>
+
+<!-- Background -->
+<div class="super-bg">
+    <div class="mesh-gradient"></div>
+    <div id="particles-container"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+     ═══════════════════════════════════════════════════════════ -->
+<nav class="navbar glass" id="main-nav" role="navigation" aria-label="Navegación principal">
+    <div class="navbar-inner">
+        <a class="navbar-logo" href="index.html" aria-label="Ir al inicio">
+            <img class="navbar-logo-img" src="img/logo/logo-principal.jpg" alt="TI Logo" width="40" height="40" loading="eager"/>
+            <div class="navbar-logo-text">
+                <span class="brand-name">TECHNOLOGICAL</span>
+                <span class="brand-sub">Imperius — Diseños &amp; Sistemas</span>
+            </div>
+        </a>
+        <div class="navbar-links">
+            <a href="index.html">Inicio</a>
+            <a href="marketing.html">Marketing</a>
+            <a href="invitaciones.html">Invitaciones</a>
+            <a href="sistemas.html">Sistemas</a>
+            <a href="promos.html" class="active">Promos</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+        <div class="navbar-actions">
+            <a href="https://wa.me/51937095927" target="_blank" rel="noopener noreferrer" class="navbar-cta">Solicitar</a>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+    <div class="mobile-menu glass-light" id="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="index.html">Inicio</a>
+            <a href="marketing.html">Marketing</a>
+            <a href="invitaciones.html">Invitaciones</a>
+            <a href="sistemas.html">Sistemas</a>
+            <a href="promos.html" class="active">Promos</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROMOCIONES DE LANZAMIENTO
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="promos" style="padding-top:8rem;background:rgba(12,12,20,0.35);overflow:hidden">
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="badge bg-gold-10 text-gold border-gold-20">Ofertas Limitadas</span>
+            <h2 class="font-headline">Promociones de<br/><span class="text-gold">Lanzamiento</span></h2>
+            <p>Aprovecha nuestras ofertas exclusivas por tiempo limitado. Cada servicio tiene su promoción especial.</p>
+        </div>
+
+        <!-- Promos por servicio -->
+        <div class="promos-by-service">
+
+            <!-- Marketing Promos -->
+            <div class="promo-service-group reveal-up">
+                <h3 class="promo-service-title"><span class="material-symbols-outlined text-primary">campaign</span> Marketing Digital</h3>
+                <div class="promos-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+                    <div class="promo-card glass" style="border-color:rgba(34,197,94,0.12)">
+                        <div class="promo-value text-green" style="font-size:2.25rem">GRATIS</div>
+                        <span class="promo-label">Página Web</span>
+                        <p class="promo-sub">Desarrollo completo incluido</p>
+                    </div>
+                    <div class="promo-card glass" style="border-color:rgba(var(--color-primary-rgb),0.12)">
+                        <div class="promo-value text-primary" style="font-size:3rem">50%</div>
+                        <span class="promo-label">Branding</span>
+                        <p class="promo-sub">Logo, portadas y kit de marca</p>
+                    </div>
+                    <div class="promo-card glass" style="border-color:rgba(var(--color-gold-rgb),0.12)">
+                        <div class="promo-value text-gold" style="font-size:3rem">50%</div>
+                        <span class="promo-label">Pack Emprendedor</span>
+                        <p class="promo-sub">Redes sociales profesionales</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invitaciones Promos -->
+            <div class="promo-service-group reveal-up">
+                <h3 class="promo-service-title"><span class="material-symbols-outlined text-secondary">celebration</span> Invitaciones Digitales</h3>
+                <div class="promos-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+                    <div class="promo-card glass" style="border-color:rgba(var(--color-primary-rgb),0.12)">
+                        <div class="promo-value text-primary" style="font-size:3rem">S/25</div>
+                        <span class="promo-label">Plan Básico</span>
+                        <p class="promo-sub">Antes S/50 — 50% OFF</p>
+                    </div>
+                    <div class="promo-card glass" style="border-color:rgba(var(--color-primary-rgb),0.15)">
+                        <div class="promo-value text-primary" style="font-size:3rem">S/42</div>
+                        <span class="promo-label">Plan Standard</span>
+                        <p class="promo-sub">Antes S/85 — 50% OFF</p>
+                    </div>
+                    <div class="promo-card glass" style="border-color:rgba(var(--color-secondary-rgb),0.12)">
+                        <div class="promo-value text-secondary" style="font-size:3rem">S/55</div>
+                        <span class="promo-label">Plan Premium</span>
+                        <p class="promo-sub">Antes S/110 — 50% OFF</p>
+                    </div>
+                    <div class="promo-card glass" style="border-color:rgba(var(--color-secondary-rgb),0.12)">
+                        <div class="promo-value text-secondary" style="font-size:2.5rem">S/60</div>
+                        <span class="promo-label">Video Invitación</span>
+                        <p class="promo-sub">Con personaje animado 3D</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistemas Promos -->
+            <div class="promo-service-group reveal-up">
+                <h3 class="promo-service-title"><span class="material-symbols-outlined text-gold">terminal</span> Sistemas Avanzados</h3>
+                <div class="promos-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+                    <div class="promo-card glass" style="border-color:rgba(34,197,94,0.12)">
+                        <div class="promo-value text-green" style="font-size:2.25rem">GRATIS</div>
+                        <span class="promo-label">Carta Virtual</span>
+                        <p class="promo-sub">Menú digital QR incluido</p>
+                    </div>
+                    <div class="promo-card glass" style="border-color:rgba(var(--color-gold-rgb),0.12)">
+                        <div class="promo-value">
+                            <span class="material-symbols-outlined text-gold" style="font-size:2.5rem">trending_down</span>
+                        </div>
+                        <span class="promo-label">Todos los Sistemas</span>
+                        <p class="promo-sub">Con precio especial de lanzamiento</p>
+                    </div>
+                    <div class="promo-card glass" style="border-color:rgba(var(--color-gold-rgb),0.12)">
+                        <div class="promo-value text-gold" style="font-size:2.25rem">A MEDIDA</div>
+                        <span class="promo-label">Sistema Personalizado</span>
+                        <p class="promo-sub">Diseñado para tu negocio</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="section-glow" style="top:50%;left:50%;transform:translate(-50%,-50%);width:70vw;height:70vw;background:rgba(var(--color-gold-rgb),0.02)"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     GALERÍA PROMOCIONAL
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section" style="padding-top:0">
+    <div class="container">
+        <div class="promo-gallery reveal-up">
+            <h4 class="promo-gallery-title">NUESTRAS PROMOCIONES</h4>
+            <div class="promo-gallery-scroll">
+                <div class="promo-gallery-item"><img src="img/promos/promo-general-1.png" alt="Promoción" loading="lazy" width="400" height="400"/></div>
+                <div class="promo-gallery-item"><img src="img/promos/promo-general-2.png" alt="Promoción" loading="lazy" width="400" height="400"/></div>
+                <div class="promo-gallery-item"><img src="img/promos/promo-general-3.png" alt="Promoción" loading="lazy" width="400" height="400"/></div>
+                <div class="promo-gallery-item"><img src="img/promos/promo-general-4.png" alt="Promoción" loading="lazy" width="400" height="400"/></div>
+                <div class="promo-gallery-item"><img src="img/promos/promo-whatsapp.jpeg" alt="WhatsApp Promo" loading="lazy" width="400" height="400"/></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="navbar-logo" style="margin-bottom:0">
+                    <img class="navbar-logo-img" src="img/logo/logo-principal.jpg" alt="TI" width="48" height="48" style="width:3rem;height:3rem" loading="lazy"/>
+                    <div style="line-height:1.3">
+                        <span style="font-size:0.95rem;font-weight:700;font-family:var(--font-headline);color:#fff">TECHNOLOGICAL IMPERIUS</span>
+                        <span style="display:block;font-size:0.6rem;font-weight:700;letter-spacing:0.3em;color:var(--color-text-secondary);text-transform:uppercase">Diseños y Sistemas</span>
+                    </div>
+                </div>
+                <p>Empresa tecnológica que combina diseño, marketing y desarrollo de sistemas digitales. Soluciones profesionales para hacer crecer tu negocio.</p>
+                <img class="footer-robot" src="img/robot/robot-logo-solo.png" alt="" width="80" height="80" loading="lazy"/>
+            </div>
+            <div>
+                <h5>Servicios</h5>
+                <ul>
+                    <li><a href="marketing.html">Marketing Digital</a></li>
+                    <li><a href="invitaciones.html">Invitaciones Digitales</a></li>
+                    <li><a href="sistemas.html">Sistemas Avanzados</a></li>
+                    <li><a href="promos.html">Promociones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Redes Sociales</h5>
+                <ul>
+                    <li><a href="https://www.facebook.com/profile.php?id=61574332629776" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/technologicalimperius/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@technological_imperius" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                    <li><a href="https://wa.me/51937095927" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Technological Imperius — Diseños y Sistemas. Todos los derechos reservados.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacidad</a>
+                <a href="#">Términos</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/51937095927" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <div class="whatsapp-float-pulse"></div>
+    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.406.836 2.49 1.154 3.95 1.154 5.341 0 9.69-4.35 9.693-9.692.001-2.589-1.008-5.023-2.842-6.858-1.835-1.835-4.269-2.844-6.858-2.845-5.343 0-9.691 4.349-9.694 9.691-.001 1.547.371 3.054 1.077 4.38l-1.144 4.178 4.288-1.123c1.458.91 2.378 1.115 1.53.615z"/></svg>
+</a>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/robot.js"></script>
+
+</body>
+</html>

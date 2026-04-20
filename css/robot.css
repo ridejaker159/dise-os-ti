@@ -1,0 +1,699 @@
+/* ============================================
+   ROBOT MASCOTA — VUELA, JUEGA, TRAVESURAS
+   ============================================ */
+
+.robot-mascot {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: auto;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    will-change: left, top, transform;
+}
+
+.robot-mascot.hidden { display: none; }
+
+.robot-mascot-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.robot-mascot-img {
+    width: 72px;
+    height: auto;
+    filter: drop-shadow(0 4px 20px rgba(99, 102, 241, 0.35));
+    transition: filter 0.3s ease;
+    image-rendering: auto;
+}
+
+.robot-mascot.facing-left .robot-mascot-img {
+    transform: scaleX(-1);
+}
+
+/* --- Estela de vuelo --- */
+.robot-trail {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9990;
+    animation: trailFade 0.6s ease-out forwards;
+}
+@keyframes trailFade {
+    0% { opacity: 0.5; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.1); }
+}
+
+/* --- Propulsor (brillo debajo del robot) --- */
+.robot-thruster {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+/* Llama principal del propulsor */
+.robot-thruster::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 20px;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(180deg,
+        rgba(99, 102, 241, 0.7) 0%,
+        rgba(139, 92, 246, 0.5) 30%,
+        rgba(167, 139, 250, 0.3) 60%,
+        transparent 100%
+    );
+    filter: blur(3px);
+    animation: thrusterFlame 0.1s ease-in-out infinite alternate;
+}
+
+/* Brillo / glow del propulsor */
+.robot-thruster::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(99, 102, 241, 0.35) 0%,
+        rgba(139, 92, 246, 0.15) 40%,
+        transparent 70%
+    );
+    animation: thrusterGlow 0.15s ease-in-out infinite alternate;
+}
+
+.robot-mascot.flying .robot-thruster,
+.robot-mascot.hovering .robot-thruster,
+.robot-mascot.excited .robot-thruster,
+.robot-mascot.dancing .robot-thruster {
+    opacity: 1;
+}
+
+/* Propulsor más intenso al volar rápido */
+.robot-mascot.flying .robot-thruster::before {
+    height: 28px;
+    width: 14px;
+    filter: blur(4px);
+    background: linear-gradient(180deg,
+        rgba(99, 102, 241, 0.9) 0%,
+        rgba(139, 92, 246, 0.6) 25%,
+        rgba(244, 114, 182, 0.4) 50%,
+        rgba(251, 191, 36, 0.2) 75%,
+        transparent 100%
+    );
+}
+
+.robot-mascot.flying .robot-thruster::after {
+    width: 32px;
+    height: 32px;
+    background: radial-gradient(circle,
+        rgba(99, 102, 241, 0.5) 0%,
+        rgba(139, 92, 246, 0.2) 40%,
+        transparent 65%
+    );
+}
+
+/* Propulsor suave al dormir (apagado) */
+.robot-mascot.sleeping .robot-thruster {
+    opacity: 0.2;
+}
+
+@keyframes thrusterFlame {
+    0% { transform: translateX(-50%) scaleX(1) scaleY(1); opacity: 0.8; }
+    100% { transform: translateX(-50%) scaleX(0.7) scaleY(1.15); opacity: 1; }
+}
+
+@keyframes thrusterGlow {
+    0% { transform: translateX(-50%) scale(1); opacity: 0.7; }
+    100% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+}
+
+
+/* ============================================
+   ESTADOS DE ANIMACIÓN DEL ROBOT
+   ============================================ */
+
+.robot-mascot.hovering .robot-mascot-img {
+    animation: robotHover 2s ease-in-out infinite;
+}
+@keyframes robotHover {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.robot-mascot.flying .robot-mascot-img {
+    animation: robotFly 0.35s ease-in-out infinite;
+}
+@keyframes robotFly {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-5px) rotate(-5deg); }
+    75% { transform: translateY(5px) rotate(5deg); }
+}
+
+.robot-mascot.spinning .robot-mascot-img {
+    animation: robotSpin 0.55s ease-in-out forwards;
+}
+@keyframes robotSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.18); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.robot-mascot.backflip .robot-mascot-img {
+    animation: robotBackflip 0.65s ease-in-out forwards;
+}
+@keyframes robotBackflip {
+    0% { transform: translateY(0) rotateX(0deg) scale(1); }
+    40% { transform: translateY(-45px) rotateX(180deg) scale(1.1); }
+    100% { transform: translateY(0) rotateX(360deg) scale(1); }
+}
+
+.robot-mascot.looping .robot-mascot-img {
+    animation: robotLoop 0.9s ease-in-out forwards;
+}
+@keyframes robotLoop {
+    0% { transform: translate(0,0) rotate(0deg); }
+    25% { transform: translate(22px,-35px) rotate(90deg); }
+    50% { transform: translate(0,-55px) rotate(180deg); }
+    75% { transform: translate(-22px,-35px) rotate(270deg); }
+    100% { transform: translate(0,0) rotate(360deg); }
+}
+
+.robot-mascot.zigzag .robot-mascot-img {
+    animation: robotZigzag 0.25s ease-in-out infinite;
+}
+@keyframes robotZigzag {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(10px) rotate(6deg); }
+}
+
+.robot-mascot.mischief .robot-mascot-img {
+    animation: robotMischief 0.3s ease-in-out 3;
+}
+@keyframes robotMischief {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-14deg); }
+    75% { transform: rotate(14deg); }
+}
+
+.robot-mascot.dancing .robot-mascot-img {
+    animation: robotDance 0.45s ease-in-out infinite;
+}
+@keyframes robotDance {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-12px) rotate(-10deg) scale(1.06); }
+    50% { transform: translateY(-16px) rotate(0deg) scale(1.1); }
+    75% { transform: translateY(-12px) rotate(10deg) scale(1.06); }
+}
+
+.robot-mascot.sleeping .robot-mascot-img {
+    animation: robotSleep 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 2px 12px rgba(99,102,241,0.15)) brightness(0.78);
+}
+@keyframes robotSleep {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(3px) rotate(3deg); }
+}
+
+.robot-mascot.excited .robot-mascot-img {
+    animation: robotExcited 0.22s ease-in-out 5;
+}
+@keyframes robotExcited {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-14px) scale(1.14); }
+}
+
+.robot-mascot.lookAround .robot-mascot-img {
+    animation: robotLookAround 1.8s ease-in-out forwards;
+}
+@keyframes robotLookAround {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-18deg); }
+    40% { transform: rotate(18deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(6deg); }
+}
+
+.robot-mascot.waving .robot-mascot-img {
+    animation: robotWave 0.4s ease-in-out 4;
+}
+@keyframes robotWave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(18deg) translateY(-6px); }
+}
+
+.robot-mascot.dizzy .robot-mascot-img {
+    animation: robotDizzy 2s linear infinite;
+}
+@keyframes robotDizzy {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.robot-mascot.peek-corner .robot-mascot-img {
+    animation: robotPeekCorner 2s ease-in-out forwards;
+}
+@keyframes robotPeekCorner {
+    0% { transform: translate(60px, 60px) scale(0.5) rotate(15deg); opacity: 0; }
+    30% { transform: translate(5px, 5px) scale(1) rotate(-5deg); opacity: 1; }
+    50% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+    70% { transform: translate(3px, -3px) scale(1.05) rotate(3deg); }
+    100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+}
+
+.robot-mascot.rocket .robot-mascot-img {
+    animation: robotRocket 1.5s ease-in forwards;
+}
+@keyframes robotRocket {
+    0% { transform: translateY(0) rotate(-15deg) scale(1); }
+    30% { transform: translateY(-80px) rotate(-15deg) scale(1.1); }
+    60% { transform: translateY(-120px) rotate(0deg) scale(0.9); }
+    100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+/* Transición suave para entradas con opacity/position */
+.robot-mascot[style*="transition"] {
+    will-change: left, top, opacity;
+}
+
+/* ============================================
+   BURBUJA DE PENSAMIENTO
+   ============================================ */
+
+.robot-bubble {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%) scale(0) translateY(10px);
+    background: rgba(10, 10, 26, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 18px;
+    padding: 10px 16px;
+    max-width: 240px;
+    min-width: 80px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.4),
+        0 0 25px rgba(99,102,241,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    white-space: nowrap;
+}
+.robot-bubble.visible {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) translateY(0);
+}
+.robot-bubble.long { white-space: normal; min-width: 140px; }
+.robot-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background: rgba(10, 10, 26, 0.94);
+    border-right: 1px solid rgba(99,102,241,0.3);
+    border-bottom: 1px solid rgba(99,102,241,0.3);
+}
+.robot-bubble-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #e2e8f0;
+}
+.robot-bubble-text .robot-emoji {
+    font-size: 15px;
+    display: inline;
+    margin: 0 2px;
+}
+
+
+/* ============================================
+   ZZZ
+   ============================================ */
+
+.robot-zzz {
+    position: absolute;
+    top: -10px;
+    right: -8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: rgba(99,102,241,0.6);
+    opacity: 0;
+    pointer-events: none;
+}
+.robot-mascot.sleeping .robot-zzz {
+    animation: zzzFloat 2s ease-in-out infinite;
+}
+@keyframes zzzFloat {
+    0% { opacity: 0; transform: translate(0,0) scale(0.7); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(12px,-30px) scale(1.3) rotate(15deg); }
+}
+
+
+/* ============================================
+   PARTÍCULAS / CLICK
+   ============================================ */
+
+.robot-particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    animation: particleBurst 0.7s ease-out forwards;
+}
+@keyframes particleBurst {
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--px), var(--py)) scale(0); }
+}
+
+.robot-star {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 14px;
+    animation: starPop 0.8s ease-out forwards;
+}
+@keyframes starPop {
+    0% { opacity: 1; transform: translate(0,0) scale(0.5) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(1.3) rotate(200deg); }
+}
+
+
+/* ============================================
+   EFECTOS EN ELEMENTOS DE LA PÁGINA
+   ============================================ */
+
+@keyframes elementShake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    15% { transform: translateX(-5px) rotate(-1.5deg); }
+    30% { transform: translateX(5px) rotate(1.5deg); }
+    45% { transform: translateX(-4px) rotate(-1deg); }
+    60% { transform: translateX(4px) rotate(1deg); }
+    75% { transform: translateX(-2px) rotate(0deg); }
+}
+.robot-shaking { animation: elementShake 0.6s ease-in-out !important; }
+
+@keyframes elementTilt {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(-2.5deg); }
+    70% { transform: rotate(1.5deg); }
+}
+.robot-tilted { animation: elementTilt 0.8s ease-in-out !important; }
+
+.robot-touched {
+    box-shadow: 0 0 25px rgba(99,102,241,0.3), 0 0 50px rgba(99,102,241,0.08) !important;
+    transition: box-shadow 0.5s ease !important;
+}
+
+@keyframes elementBounce {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
+}
+.robot-bounced { animation: elementBounce 0.5s ease-in-out !important; }
+
+
+/* ============================================
+   TOGGLE BUTTON
+   ============================================ */
+
+.robot-toggle {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    z-index: 9997;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(99,102,241,0.25);
+    background: rgba(12,12,28,0.85);
+    backdrop-filter: blur(8px);
+    color: rgba(99,102,241,0.7);
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    opacity: 0.4;
+}
+.robot-toggle:hover {
+    opacity: 1;
+    border-color: rgba(99,102,241,0.5);
+    transform: scale(1.12);
+}
+
+
+/* ============================================
+   RESPONSIVE — TABLET
+   ============================================ */
+
+@media (max-width: 768px) {
+    .robot-mascot-img {
+        width: 52px;
+    }
+
+    /* Área de toque más grande en mobile */
+    .robot-mascot-inner {
+        padding: 8px;
+    }
+
+    .robot-bubble {
+        max-width: 175px;
+        padding: 8px 12px;
+        border-radius: 14px;
+        bottom: calc(100% + 8px);
+    }
+    .robot-bubble-text { font-size: 11px; }
+    .robot-bubble.long { min-width: 120px; }
+
+    /* Burbuja que no se salga de pantalla */
+    .robot-bubble.bubble-left {
+        left: 0;
+        transform: scale(0) translateY(10px);
+    }
+    .robot-bubble.bubble-left.visible {
+        transform: scale(1) translateY(0);
+    }
+    .robot-bubble.bubble-left::after {
+        left: 20px;
+    }
+    .robot-bubble.bubble-right {
+        left: auto;
+        right: 0;
+        transform: scale(0) translateY(10px);
+    }
+    .robot-bubble.bubble-right.visible {
+        transform: scale(1) translateY(0);
+    }
+    .robot-bubble.bubble-right::after {
+        left: auto;
+        right: 20px;
+    }
+
+    /* Propulsor más pequeño */
+    .robot-thruster {
+        width: 16px;
+        height: 18px;
+        bottom: -8px;
+    }
+    .robot-thruster::before {
+        width: 10px;
+        height: 16px;
+    }
+    .robot-thruster::after {
+        width: 20px;
+        height: 20px;
+    }
+    .robot-mascot.flying .robot-thruster::before {
+        height: 22px;
+        width: 11px;
+    }
+
+    /* Toggle no se encime con WhatsApp */
+    .robot-toggle {
+        bottom: 80px;
+        left: 10px;
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+        opacity: 0.6;
+    }
+
+    /* Estela más pequeña */
+    .robot-trail {
+        width: 5px;
+        height: 5px;
+    }
+
+    /* Partículas más pequeñas */
+    .robot-particle {
+        width: 4px;
+        height: 4px;
+    }
+    .robot-star {
+        font-size: 12px;
+    }
+
+    .robot-zzz {
+        font-size: 13px;
+        top: -8px;
+        right: -4px;
+    }
+}
+
+
+/* ============================================
+   RESPONSIVE — MÓVIL PEQUEÑO
+   ============================================ */
+
+@media (max-width: 480px) {
+    .robot-mascot-img {
+        width: 42px;
+    }
+
+    .robot-mascot-inner {
+        padding: 6px;
+    }
+
+    .robot-bubble {
+        max-width: 150px;
+        padding: 7px 10px;
+        border-radius: 12px;
+        bottom: calc(100% + 6px);
+    }
+    .robot-bubble-text { font-size: 10px; }
+    .robot-bubble.long { min-width: 100px; }
+
+    /* Propulsor aún más pequeño */
+    .robot-thruster {
+        width: 12px;
+        height: 14px;
+        bottom: -6px;
+    }
+    .robot-thruster::before {
+        width: 8px;
+        height: 12px;
+        filter: blur(2px);
+    }
+    .robot-thruster::after {
+        width: 16px;
+        height: 16px;
+    }
+    .robot-mascot.flying .robot-thruster::before {
+        height: 16px;
+        width: 9px;
+    }
+
+    .robot-toggle {
+        bottom: 75px;
+        left: 8px;
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .robot-trail {
+        width: 4px;
+        height: 4px;
+    }
+
+    .robot-particle {
+        width: 3px;
+        height: 3px;
+    }
+    .robot-star {
+        font-size: 10px;
+    }
+
+    .robot-zzz {
+        font-size: 11px;
+        top: -6px;
+        right: -2px;
+    }
+}
+
+
+/* ============================================
+   RESPONSIVE — MÓVIL MUY PEQUEÑO
+   ============================================ */
+
+@media (max-width: 360px) {
+    .robot-mascot-img {
+        width: 36px;
+    }
+    .robot-bubble {
+        max-width: 130px;
+        padding: 6px 8px;
+    }
+    .robot-bubble-text { font-size: 9px; }
+}
+
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .robot-mascot, .robot-mascot-img, .robot-bubble,
+    .robot-particle, .robot-star, .robot-trail,
+    .robot-shaking, .robot-tilted, .robot-bounced,
+    .robot-thruster, .robot-thruster::before, .robot-thruster::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ============================================
+   iOS SAFE AREA (iPhone con Dynamic Island / Notch)
+   ============================================ */
+
+/* El toggle siempre visible sobre la barra de inicio de iOS */
+.robot-toggle {
+    bottom: max(12px, calc(8px + env(safe-area-inset-bottom)));
+    left: max(12px, calc(8px + env(safe-area-inset-left)));
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+    .robot-toggle {
+        bottom: max(80px, calc(76px + env(safe-area-inset-bottom)));
+        left: max(10px, calc(6px + env(safe-area-inset-left)));
+    }
+}
+
+@media (max-width: 480px) {
+    .robot-toggle {
+        bottom: max(75px, calc(71px + env(safe-area-inset-bottom)));
+        left: max(8px, calc(4px + env(safe-area-inset-left)));
+    }
+}

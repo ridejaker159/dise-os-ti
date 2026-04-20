@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta name="description" content="Technological Imperius — Sistemas Avanzados para Negocios. Pedidos, Inventario, Ventas, Reservas y más."/>
+    <meta name="theme-color" content="#06060b"/>
+    <meta property="og:title" content="Sistemas Avanzados — Technological Imperius"/>
+    <meta property="og:description" content="Soluciones tecnológicas para control, gestión y digitalización de tu negocio."/>
+    <meta property="og:image" content="img/logo/logo-principal.jpg"/>
+    <meta property="og:type" content="website"/>
+    <title>Sistemas Avanzados — Technological Imperius</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css"/>
+    <link rel="stylesheet" href="css/animations.css"/>
+    <link rel="stylesheet" href="css/robot.css"/>
+</head>
+<body>
+
+<!-- Background -->
+<div class="super-bg">
+    <div class="mesh-gradient"></div>
+    <div id="particles-container"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+     ═══════════════════════════════════════════════════════════ -->
+<nav class="navbar glass" id="main-nav" role="navigation" aria-label="Navegación principal">
+    <div class="navbar-inner">
+        <a class="navbar-logo" href="index.html" aria-label="Ir al inicio">
+            <img class="navbar-logo-img" src="img/logo/logo-principal.jpg" alt="TI Logo" width="40" height="40" loading="eager"/>
+            <div class="navbar-logo-text">
+                <span class="brand-name">TECHNOLOGICAL</span>
+                <span class="brand-sub">Imperius — Diseños &amp; Sistemas</span>
+            </div>
+        </a>
+        <div class="navbar-links">
+            <a href="index.html">Inicio</a>
+            <a href="marketing.html">Marketing</a>
+            <a href="invitaciones.html">Invitaciones</a>
+            <a href="sistemas.html" class="active">Sistemas</a>
+            <a href="promos.html">Promos</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+        <div class="navbar-actions">
+            <a href="https://wa.me/51937095927" target="_blank" rel="noopener noreferrer" class="navbar-cta">Solicitar</a>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+    <div class="mobile-menu glass-light" id="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="index.html">Inicio</a>
+            <a href="marketing.html">Marketing</a>
+            <a href="invitaciones.html">Invitaciones</a>
+            <a href="sistemas.html" class="active">Sistemas</a>
+            <a href="promos.html">Promos</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     SISTEMAS AVANZADOS PARA NEGOCIOS
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="sistemas" style="padding-top:8rem">
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="badge bg-gold-10 text-gold border-gold-20">Servicio 03</span>
+            <h2 class="font-headline">Sistemas Avanzados<br/><span class="text-gold">para Negocios</span></h2>
+            <p>Soluciones tecnológicas para control, gestión y digitalización de tu negocio. Cada sistema se adapta a tu rubro.</p>
+        </div>
+
+        <!-- Promo Banner de Sistemas -->
+        <div class="section-promo-banner glass reveal-up" style="border-color:rgba(var(--color-gold-rgb),0.15);margin-bottom:3rem">
+            <div class="section-promo-banner-icon bg-gold-10 border-gold-20">
+                <span class="material-symbols-outlined text-gold">local_offer</span>
+            </div>
+            <div>
+                <strong class="text-gold">Promoción de Lanzamiento</strong>
+                <p style="margin:0.25rem 0 0;font-size:0.85rem;color:var(--color-text-secondary)">Carta Virtual <strong class="text-green">GRATIS</strong> con cualquier sistema. Todos los sistemas con <strong class="text-gold">precio especial</strong> por tiempo limitado.</p>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem">
+
+            <!-- 1. Sistema de Registro de Pedidos -->
+            <div class="system-card reveal-up tilt-card">
+                <div class="system-card-header">
+                    <div class="service-card-icon bg-gold-10 border-gold-20">
+                        <span class="material-symbols-outlined text-gold">point_of_sale</span>
+                    </div>
+                    <span class="promo-badge">Con Descuento</span>
+                </div>
+                <h3>Sistema de Registro de Pedidos</h3>
+                <p>Control completo de pedidos para restaurantes, cafeterías y negocios gastronómicos.</p>
+                <span class="system-target-badge">Restaurantes · Cafeterías · Pollerías</span>
+                <div class="system-features-grid">
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">table_restaurant</span>
+                        <span>Control por mesa</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">group</span>
+                        <span>Meseros &amp; Caja</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">calculate</span>
+                        <span>Cálculo automático</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">bar_chart</span>
+                        <span>Reportes</span>
+                    </div>
+                </div>
+                <ul style="display:flex;flex-direction:column;gap:0.75rem">
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Reporte diario y mensual</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Análisis de productos más vendidos</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Uso por cocina, caja y meseros</li>
+                </ul>
+                <a href="https://wa.me/51937095927?text=Hola%2C%20me%20interesa%20el%20Sistema%20de%20Pedidos" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:rgba(var(--color-gold-rgb),0.2);color:var(--color-gold);margin-top:auto">Consultar Precio</a>
+            </div>
+
+            <!-- 2. Carta Virtual / Menú Digital -->
+            <div class="system-card reveal-up stagger-2 tilt-card">
+                <div class="system-card-header">
+                    <div class="service-card-icon bg-primary-10 border-primary-20">
+                        <span class="material-symbols-outlined text-primary">qr_code_2</span>
+                    </div>
+                    <span class="promo-badge" style="background:linear-gradient(135deg,#22c55e,#4ade80);box-shadow:0 4px 20px rgba(34,197,94,0.3)">GRATIS</span>
+                </div>
+                <h3>Carta Virtual / Menú Digital</h3>
+                <p>Menú digital moderno con acceso QR instantáneo para que tus clientes vean productos, precios y hagan pedidos.</p>
+                <span class="system-target-badge">Restaurantes · Bares · Comida rápida</span>
+                <div class="system-features-grid">
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">menu_book</span>
+                        <span>Menú digital</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">qr_code</span>
+                        <span>Acceso QR</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">info</span>
+                        <span>Info de productos</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">chat</span>
+                        <span>WhatsApp</span>
+                    </div>
+                </div>
+                <ul style="display:flex;flex-direction:column;gap:0.75rem">
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Información completa de productos</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Integración con WhatsApp</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Diseño responsive y ultrarrápido</li>
+                </ul>
+                <a href="https://wa.me/51937095927?text=Hola%2C%20me%20interesa%20la%20Carta%20Virtual%20GRATIS" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:rgba(34,197,94,0.2);color:#22c55e;margin-top:auto">Solicitar Gratis</a>
+            </div>
+
+            <!-- 3. Sistema de Control de Inventario -->
+            <div class="system-card reveal-up stagger-3 tilt-card">
+                <div class="system-card-header">
+                    <div class="service-card-icon bg-secondary-10 border-secondary-20">
+                        <span class="material-symbols-outlined text-secondary">inventory_2</span>
+                    </div>
+                    <span class="promo-badge">Con Descuento</span>
+                </div>
+                <h3>Control de Inventario</h3>
+                <p>Registra entradas, salidas y stock actual de todos tus productos. Alertas de stock bajo y reportes automáticos.</p>
+                <span class="system-target-badge">Tiendas · Bodegas · Distribuidoras</span>
+                <div class="system-features-grid">
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-secondary">add_box</span>
+                        <span>Entradas / Salidas</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-secondary">notification_important</span>
+                        <span>Alertas de stock</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-secondary">search</span>
+                        <span>Búsqueda rápida</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-secondary">download</span>
+                        <span>Exportar datos</span>
+                    </div>
+                </div>
+                <ul style="display:flex;flex-direction:column;gap:0.75rem">
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-secondary" style="font-size:1rem">check_circle</span> Stock en tiempo real por producto</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-secondary" style="font-size:1rem">check_circle</span> Historial de movimientos completo</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-secondary" style="font-size:1rem">check_circle</span> Categorización por tipo de producto</li>
+                </ul>
+                <a href="https://wa.me/51937095927?text=Hola%2C%20me%20interesa%20el%20Sistema%20de%20Inventario" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:rgba(var(--color-secondary-rgb),0.2);color:var(--color-secondary);margin-top:auto">Consultar Precio</a>
+            </div>
+
+            <!-- 4. Sistema de Cálculo y Cotizaciones -->
+            <div class="system-card reveal-up tilt-card">
+                <div class="system-card-header">
+                    <div class="service-card-icon bg-gold-10 border-gold-20">
+                        <span class="material-symbols-outlined text-gold">calculate</span>
+                    </div>
+                    <span class="promo-badge">Nuevo</span>
+                </div>
+                <h3>Cálculo y Cotizaciones</h3>
+                <p>Genera cotizaciones profesionales al instante. Calcula costos, márgenes de ganancia y precios de venta automáticamente.</p>
+                <span class="system-target-badge">Ferreterías · Constructoras · Servicios</span>
+                <div class="system-features-grid">
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">request_quote</span>
+                        <span>Cotizaciones PDF</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">percent</span>
+                        <span>Márgenes auto</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">history</span>
+                        <span>Historial</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">share</span>
+                        <span>Compartir</span>
+                    </div>
+                </div>
+                <ul style="display:flex;flex-direction:column;gap:0.75rem">
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Lista de precios actualizable</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Cálculo automático con IGV</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Envío de cotización por WhatsApp</li>
+                </ul>
+                <a href="https://wa.me/51937095927?text=Hola%2C%20me%20interesa%20el%20Sistema%20de%20C%C3%A1lculo%20y%20Cotizaciones" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:rgba(var(--color-gold-rgb),0.2);color:var(--color-gold);margin-top:auto">Consultar Precio</a>
+            </div>
+
+            <!-- 5. Cuadro de Conteo y Asistencia -->
+            <div class="system-card reveal-up stagger-2 tilt-card">
+                <div class="system-card-header">
+                    <div class="service-card-icon bg-primary-10 border-primary-20">
+                        <span class="material-symbols-outlined text-primary">fact_check</span>
+                    </div>
+                    <span class="promo-badge">Nuevo</span>
+                </div>
+                <h3>Cuadro de Conteo y Asistencia</h3>
+                <p>Registro de asistencia de empleados, conteo de producción diaria y control de turnos con reportes automáticos.</p>
+                <span class="system-target-badge">Fábricas · Talleres · Empresas</span>
+                <div class="system-features-grid">
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">schedule</span>
+                        <span>Control horario</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">people</span>
+                        <span>Registro personal</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">trending_up</span>
+                        <span>Productividad</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">calendar_month</span>
+                        <span>Reporte mensual</span>
+                    </div>
+                </div>
+                <ul style="display:flex;flex-direction:column;gap:0.75rem">
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Entrada y salida con hora exacta</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Conteo de producción por turno</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Faltas, tardanzas y horas extra</li>
+                </ul>
+                <a href="https://wa.me/51937095927?text=Hola%2C%20me%20interesa%20el%20Sistema%20de%20Conteo%20y%20Asistencia" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:rgba(var(--color-primary-rgb),0.2);color:var(--color-primary);margin-top:auto">Consultar Precio</a>
+            </div>
+
+            <!-- 6. Registro de Productos y Catálogo -->
+            <div class="system-card reveal-up stagger-3 tilt-card">
+                <div class="system-card-header">
+                    <div class="service-card-icon bg-secondary-10 border-secondary-20">
+                        <span class="material-symbols-outlined text-secondary">category</span>
+                    </div>
+                    <span class="promo-badge">Nuevo</span>
+                </div>
+                <h3>Registro de Productos y Catálogo</h3>
+                <p>Catálogo digital completo con fotos, precios, descripciones y categorías. Tu tienda organizada digitalmente.</p>
+                <span class="system-target-badge">Tiendas · Boutiques · Minimarkets</span>
+                <div class="system-features-grid">
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-secondary">photo_library</span>
+                        <span>Fotos de productos</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-secondary">sell</span>
+                        <span>Precios y ofertas</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-secondary">filter_list</span>
+                        <span>Categorías</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-secondary">qr_code</span>
+                        <span>Código QR</span>
+                    </div>
+                </div>
+                <ul style="display:flex;flex-direction:column;gap:0.75rem">
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-secondary" style="font-size:1rem">check_circle</span> Catálogo compartible por enlace</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-secondary" style="font-size:1rem">check_circle</span> Actualización de precios en tiempo real</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-secondary" style="font-size:1rem">check_circle</span> Pedido directo por WhatsApp</li>
+                </ul>
+                <a href="https://wa.me/51937095927?text=Hola%2C%20me%20interesa%20el%20Sistema%20de%20Cat%C3%A1logo%20de%20Productos" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:rgba(var(--color-secondary-rgb),0.2);color:var(--color-secondary);margin-top:auto">Consultar Precio</a>
+            </div>
+
+            <!-- 7. Sistema de Ventas y Caja -->
+            <div class="system-card reveal-up tilt-card">
+                <div class="system-card-header">
+                    <div class="service-card-icon bg-gold-10 border-gold-20">
+                        <span class="material-symbols-outlined text-gold">payments</span>
+                    </div>
+                    <span class="promo-badge">Con Descuento</span>
+                </div>
+                <h3>Sistema de Ventas y Caja</h3>
+                <p>Punto de venta digital. Registra cada venta, controla el efectivo y genera reportes de ingresos diarios y mensuales.</p>
+                <span class="system-target-badge">Tiendas · Farmacias · Librerías</span>
+                <div class="system-features-grid">
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">receipt_long</span>
+                        <span>Registro de ventas</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">account_balance_wallet</span>
+                        <span>Cierre de caja</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">analytics</span>
+                        <span>Gráficos ventas</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-gold">person</span>
+                        <span>Multi-vendedor</span>
+                    </div>
+                </div>
+                <ul style="display:flex;flex-direction:column;gap:0.75rem">
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Reporte de caja diario automático</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Control de efectivo, Yape y transferencias</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-gold" style="font-size:1rem">check_circle</span> Historial de ventas por vendedor</li>
+                </ul>
+                <a href="https://wa.me/51937095927?text=Hola%2C%20me%20interesa%20el%20Sistema%20de%20Ventas%20y%20Caja" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:rgba(var(--color-gold-rgb),0.2);color:var(--color-gold);margin-top:auto">Consultar Precio</a>
+            </div>
+
+            <!-- 8. Sistema de Reservas y Citas -->
+            <div class="system-card reveal-up stagger-2 tilt-card">
+                <div class="system-card-header">
+                    <div class="service-card-icon bg-primary-10 border-primary-20">
+                        <span class="material-symbols-outlined text-primary">event_available</span>
+                    </div>
+                    <span class="promo-badge">Nuevo</span>
+                </div>
+                <h3>Sistema de Reservas y Citas</h3>
+                <p>Tus clientes reservan su cita online. Control de horarios, disponibilidad y confirmación automática por WhatsApp.</p>
+                <span class="system-target-badge">Salones · Consultorios · Spas</span>
+                <div class="system-features-grid">
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">calendar_today</span>
+                        <span>Calendario visual</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">alarm</span>
+                        <span>Recordatorios</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">block</span>
+                        <span>Disponibilidad</span>
+                    </div>
+                    <div class="system-feature-item">
+                        <span class="material-symbols-outlined text-primary">sms</span>
+                        <span>Confirmación auto</span>
+                    </div>
+                </div>
+                <ul style="display:flex;flex-direction:column;gap:0.75rem">
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Reserva online 24/7 para clientes</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Bloqueo de horarios ocupados</li>
+                    <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--color-text-secondary)"><span class="material-symbols-outlined text-primary" style="font-size:1rem">check_circle</span> Historial de clientes y servicios</li>
+                </ul>
+                <a href="https://wa.me/51937095927?text=Hola%2C%20me%20interesa%20el%20Sistema%20de%20Reservas%20y%20Citas" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:rgba(var(--color-primary-rgb),0.2);color:var(--color-primary);margin-top:auto">Consultar Precio</a>
+            </div>
+
+        </div>
+
+        <!-- CTA de sistemas -->
+        <div class="reveal-up" style="text-align:center;margin-top:3rem">
+            <p style="color:var(--color-text-secondary);margin-bottom:1rem">¿Necesitas un sistema personalizado para tu negocio?</p>
+            <a href="https://wa.me/51937095927?text=Hola%2C%20necesito%20un%20sistema%20personalizado%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg magnetic-button" style="border-color:rgba(var(--color-gold-rgb),0.3);color:var(--color-gold)">
+                <span class="material-symbols-outlined">engineering</span>
+                Solicitar Sistema a Medida
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="navbar-logo" style="margin-bottom:0">
+                    <img class="navbar-logo-img" src="img/logo/logo-principal.jpg" alt="TI" width="48" height="48" style="width:3rem;height:3rem" loading="lazy"/>
+                    <div style="line-height:1.3">
+                        <span style="font-size:0.95rem;font-weight:700;font-family:var(--font-headline);color:#fff">TECHNOLOGICAL IMPERIUS</span>
+                        <span style="display:block;font-size:0.6rem;font-weight:700;letter-spacing:0.3em;color:var(--color-text-secondary);text-transform:uppercase">Diseños y Sistemas</span>
+                    </div>
+                </div>
+                <p>Empresa tecnológica que combina diseño, marketing y desarrollo de sistemas digitales. Soluciones profesionales para hacer crecer tu negocio.</p>
+                <img class="footer-robot" src="img/robot/robot-logo-solo.png" alt="" width="80" height="80" loading="lazy"/>
+            </div>
+            <div>
+                <h5>Servicios</h5>
+                <ul>
+                    <li><a href="marketing.html">Marketing Digital</a></li>
+                    <li><a href="invitaciones.html">Invitaciones Digitales</a></li>
+                    <li><a href="sistemas.html">Sistemas Avanzados</a></li>
+                    <li><a href="promos.html">Promociones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Redes Sociales</h5>
+                <ul>
+                    <li><a href="https://www.facebook.com/profile.php?id=61574332629776" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/technologicalimperius/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@technological_imperius" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                    <li><a href="https://wa.me/51937095927" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Technological Imperius — Diseños y Sistemas. Todos los derechos reservados.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacidad</a>
+                <a href="#">Términos</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/51937095927" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <div class="whatsapp-float-pulse"></div>
+    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.406.836 2.49 1.154 3.95 1.154 5.341 0 9.69-4.35 9.693-9.692.001-2.589-1.008-5.023-2.842-6.858-1.835-1.835-4.269-2.844-6.858-2.845-5.343 0-9.691 4.349-9.694 9.691-.001 1.547.371 3.054 1.077 4.38l-1.144 4.178 4.288-1.123c1.458.91 2.378 1.115 1.53.615z"/></svg>
+</a>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/robot.js"></script>
+
+</body>
+</html>

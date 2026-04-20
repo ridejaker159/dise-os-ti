@@ -1,0 +1,174 @@
+// ═══════════════════════════════════════════════════════════
+// TECHNOLOGICAL IMPERIUS — Database Schema
+// ═══════════════════════════════════════════════════════════
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───
+
+enum Role {
+  CLIENT
+  ADMIN
+}
+
+enum Plan {
+  FREE
+  BASIC
+  STANDARD
+  PREMIUM
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  PAST_DUE
+}
+
+// ─── Models ───
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String
+  avatar        String?
+  role          Role      @default(CLIENT)
+  plan          Plan      @default(FREE)
+  phone         String?
+  isActive      Boolean   @default(true)
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  projects      Project[]
+  payments      Payment[]
+  subscription  Subscription?
+  sessions      Session[]
+
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  userId      String
+  title       String
+  slug        String        @unique
+  template    String        // template identifier (basic-elegant, standard-modern, etc.)
+  category    String        @default("invitation") // invitation, birthday, wedding, etc.
+  content     Json          // all card content: texts, colors, fonts, images, etc.
+  thumbnail   String?
+  status      ProjectStatus @default(DRAFT)
+  views       Int           @default(0)
+  isAIGenerated Boolean     @default(false)
+  publishedAt DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([slug])
+  @@index([status])
+  @@map("projects")
+}
+
+model Template {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  category    String   // wedding, birthday, corporate, etc.
+  plan        Plan     @default(FREE)
+  thumbnail   String
+  config      Json     // default content structure, colors, fonts
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+  @@index([plan])
+  @@map("templates")
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  userId          String
+  amount          Float
+  currency        String        @default("PEN")
+  plan            Plan?
+  productType     String        // subscription, one-time, extra
+  description     String?
+  status          PaymentStatus @default(PENDING)
+  stripePaymentId String?       @unique
+  metadata        Json?
+  createdAt       DateTime      @default(now())
+
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@map("payments")
+}
+
+model Subscription {
+  id               String             @id @default(cuid())
+  userId           String             @unique
+  plan             Plan
+  status           SubscriptionStatus @default(ACTIVE)
+  stripeSubId      String?            @unique
+  currentPeriodEnd DateTime?
+  cancelAtPeriodEnd Boolean           @default(false)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+model AIGeneration {
+  id        String   @id @default(cuid())
+  userId    String
+  prompt    String
+  result    Json     // generated content
+  model     String   @default("gpt-4o-mini")
+  tokens    Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("ai_generations")
+}
